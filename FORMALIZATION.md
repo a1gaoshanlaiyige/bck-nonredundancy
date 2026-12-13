@@ -11,3 +11,15 @@ Toolchain: **Lean 4.26.0**, listed in [lean-toolchain](lean-toolchain). Run `bas
 | [Unbounded.lean](Unbounded.lean) | An explicit integer point–line model and the unconditional theorems `BCK.not_linear`, `BCK.bool_not_linear` |
 
 The five files were built together in a fresh Linux directory with the official Lean release. The two unconditional headline theorems use only `propext` and `Quot.sound`; the separately stated algebraic incidence theorem also uses standard `Classical.choice`. The scripts use no `sorry` or `native_decide`. The exact leading constant in the lower bound and both upper bounds remain on-paper proofs. This table does not certify other manuscripts.
+
+## Punctured identity: two parabolas
+
+Run `bash formalization/p1/verify.sh` using the same pinned toolchain.
+
+- [Parabolas.lean](formalization/p1/Parabolas.lean) proves the corner and opposite-pair geometric facts for the odd-characteristic construction.
+- [Witnesses.lean](formalization/p1/Witnesses.lean) proves that a single assignment makes the prescribed clause the unique forbidden pattern.
+- [Counts.lean](formalization/p1/Counts.lean) proves the finite lower bound with `4q^4+4q^3` variables and `q^5` constraints for any supplied finite field of order `q` with `2 ≠ 0` and explicit finite numbering. It also includes unconditional instances for `q=3` and `q=5`, and the switching construction.
+
+- [Primes.lean](formalization/p1/Primes.lean) gives unconditional instances for every odd prime and rules out any eventual bound with exponent strictly below 5/4 (9/4 for the switched predicate). These primes are shown to exist arbitrarily far out.
+
+Lean does not yet certify the paper's sharp leading constants for every sufficiently large input size or the complete-links upper bound.

@@ -25,4 +25,4 @@ bash verify_lean.sh
 
 The Python script checks the finite color tables. Lean checks the same tables, constructs private witnesses in arbitrary finite-dimensional products of a suitable bipartite graph, and proves that neither the three-color BCK predicate nor nine-bit BoolBCK admits a constant linear bound. It does not certify the manuscript's precise asymptotic lower bound or its upper bounds.
 
-For the punctured-identity construction, run `python3 combinatorics/verify_parabolas.py 3 5`. This enumerates finite examples for two odd primes, not a formal proof of the general theorem.
+For the punctured-identity construction, run `python3 combinatorics/verify_parabolas.py 3 5` for the two finite enumerations, or `bash formalization/p1/verify.sh` for the Lean proof of the finite-field construction and its count. See [the precise formalization scope](FORMALIZATION.md#punctured-identity-two-parabolas).
