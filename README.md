@@ -12,3 +12,13 @@ Together they give negative answers to both tightness questions for the three-co
 ## Reproduce the finite certificate
 
 Run `python3 verify_tables.py` with Python 3 (no dependencies). This checks the small color tables used by the lower-bound construction, not the complete asymptotic proofs.
+
+### Lean 4
+
+The [Lean certificate](C6.lean) was checked with Lean **4.26.0** (only the bundled `Std` library is needed). With Elan installed, run:
+
+```sh
+lean C6.lean
+```
+
+It proves the 48 primary and 288 secondary color checks, including wrap-around edges, and verifies the lookup table. The finite proofs use kernel reduction via `decide`, not `native_decide`; the displayed axiom report contains only standard Lean axioms (`propext`, and `Quot.sound` for table coverage and distinctness). The Lean file does **not** yet formalize the entire asymptotic lower bound or the upper bound.
