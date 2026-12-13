@@ -22,4 +22,6 @@ Run `bash formalization/p1/verify.sh` using the same pinned toolchain.
 
 - [Primes.lean](formalization/p1/Primes.lean) gives unconditional instances for every odd prime and rules out any eventual bound with exponent strictly below 5/4 (9/4 for the switched predicate). These primes are shown to exist arbitrarily far out.
 
-Lean does not yet certify the paper's sharp leading constants for every sufficiently large input size or the complete-links upper bound.
+- [Interval.lean](formalization/p1/Interval.lean) proves the elementary prime interval needed for padding; [AllLarge.lean](formalization/p1/AllLarge.lean) proves the unconditional lower bounds of orders 5/4 and 9/4 for **every** size `n ≥ 167,772,160`, with explicit non-sharp constants.
+
+Lean does not yet certify the paper's sharp leading constants or the complete-links upper bound.
