@@ -142,7 +142,7 @@ theorem trim_step {s : List (Fin t)} {D : List (Fin n)}
   by_cases good : Sparse T s
   · exact ⟨s,nd,here,good⟩
   have ht := Nat.le_trans (Anchor.bin_mono J.threshold) J.large
-  rw [show Anchor.bin 125 = 7750 by decide] at ht
+  rw [show Anchor.bin 40 = 780 by decide] at ht
   obtain ⟨r,nd',inside,cost,drop⟩ := sparse_fail nd (by omega) good
   obtain ⟨p,hp,h'⟩ := h.pivot J.reps inside drop
   have cut := List.length_erase_of_mem hp

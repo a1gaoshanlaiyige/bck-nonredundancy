@@ -58,7 +58,7 @@ theorem vanish {b q g : Nat} (hk : 125 ≤ k) (size : b + q = k)
   have sq := Nat.mul_le_mul_right q (show 80 ≤ q by omega)
   omega
 
-theorem Giant.active_star (J : Giant T U G k) (P : Pool T G E) :
+theorem Giant.active_star_125 (hk : 125 ≤ k) (J : Giant T U G k) (P : Pool T G E) :
     ∃ z, deg E z = k ∧ ∃ s W : List (Fin t), Sparse T s ∧ W.Nodup ∧ W ⊆ s ∧
       (∀ i ∈ W, Through T G z i) ∧ Anchor.bin k ≤ W.length + 23 := by
   obtain ⟨s,r,_,hs,nr,sr,live,near⟩ := J.wedges
@@ -66,7 +66,7 @@ theorem Giant.active_star (J : Giant T U G k) (P : Pool T G E) :
   obtain ⟨v,nv,loss,hv⟩ := J.trim
   obtain ⟨nw,sw,on,fee,small⟩ := C.shortfall J P hv nv loss
   obtain ⟨d,g,b,c,f,sum,cap⟩ := C.moment J P mx
-  have zero := vanish J.threshold C.size small b c f sum cap
+  have zero := vanish hk C.size small b c f sum cap
   have e := C.size
   subst q
   simp only [Nat.add_zero,Nat.mul_zero] at e fee
@@ -82,7 +82,7 @@ theorem Table.stability_125 (T : Table n t m) (hk : 125 ≤ k)
   obtain ⟨G,sub,sh,con,c⟩ := u.giant (by omega) hn large
   have J : Giant T U G k := ⟨u,hn,large,by omega,sub,sh,con,c⟩
   obtain ⟨E,P⟩ := J.pool
-  obtain ⟨z,eq,s,W,hs,nw,sw,on,rich⟩ := J.active_star P
+  obtain ⟨z,eq,s,W,hs,nw,sw,on,rich⟩ := J.active_star_125 hk P
   have pick : Nonempty (Indexing T G E z k) := eq ▸ P.index z
   obtain ⟨I⟩ := pick
   obtain ⟨pack,agree⟩ := I.packing P (by omega) nw sw on

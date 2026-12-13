@@ -63,7 +63,7 @@ The auxiliary files [MatrixTrace.lean](formalization/p1/MatrixTrace.lean), [Loca
 
 ### Exact maximum for ordered ordinary eight-bit erasures
 
-[ExactChain.lean](formalization/p1/ExactChain.lean) proves a finite if-and-only-if: for every prescribed sequence of the four P₁/Q₁/P₂/Q₂ modes, an ordered chain of length t in n shared Boolean variables exists precisely when t is at most n for n < 3, and at most `n+1+k(k−1)/2` otherwise, where `k=floor((n−1)/2)`. There are no prerequisites on the order of modes or distinctness of labels. A witness must pass all earlier clauses and fail its own, without conditions on later clauses. This gives an exact maximum for ordered chains only: the corresponding ordinary private-witness maximum above still has only a linear-error interval. The independent [small-instance checker](formalization/p1/check-exact-chain.js) enumerates the slot words and feasible mode sequences for `0 ≤ n ≤ 5`.
+[ExactChain.lean](formalization/p1/ExactChain.lean) proves a finite if-and-only-if: for every prescribed sequence of the four P₁/Q₁/P₂/Q₂ modes, an ordered chain of length t in n shared Boolean variables exists precisely when t is at most n for n < 3, and at most `n+1+k(k−1)/2` otherwise, where `k=floor((n−1)/2)`. There are no prerequisites on the order of modes or distinctness of labels. A witness must pass all earlier clauses and fail its own, without conditions on later clauses. This gives an exact maximum for ordered chains only: the ordinary private-witness results below concern a different requirement. The independent [small-instance checker](formalization/p1/check-exact-chain.js) enumerates the slot words and feasible mode sequences for `0 ≤ n ≤ 5`.
 
 ## Exact ordinary private families for large variable budgets
 
@@ -86,4 +86,8 @@ proves that `t ≤ n` is necessary and sufficient for `n ≤ 6`, even with
 arbitrary prescribed mixtures of the four modes. The lower bound
 `t ≤ n` works at all sizes
 ([`PrivatePath.lean`](formalization/p1/PrivatePath.lean#L54)).
-The exact classification for `7 ≤ n ≤ 250` is not claimed.
+[PrivateThermal.lean](formalization/p1/PrivateThermal.lean#L94) extends the same
+ordinary private-witness classification to **`n ≥ 81`**. For small sizes,
+[PrivateEight.lean](formalization/p1/PrivateEight.lean) extends the exact
+`t ≤ n` result to **`n ≤ 8`**. The exact classification for
+`9 ≤ n ≤ 80` is not claimed. Neither result assumes the relative promise.

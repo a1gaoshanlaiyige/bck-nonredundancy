@@ -178,6 +178,27 @@ theorem Shut.cost {V : List (Fin n)} {p : Nat} (sh : Shut T U V) (s : List (Fin 
 termination_by V.length
 decreasing_by omega
 
+theorem Shut.local_cost {V : List (Fin n)} {p : Nat} (sh : Shut T U V) (s : List (Fin t))
+    (sub : V ⊆ U) (nd : V.Nodup)
+    (small : ∀ G : List (Fin n), G ⊆ V → Shut T U G → Connected T G → G.length ≤ p) :
+    ∃ d, Form.Cost T s U V d ∧ 8*d ≤ V.length*(p+7) := by
+  by_cases e : V = []
+  · subst V
+    exact ⟨0,⟨[],by simp,fun _ _ _ _ _ hx => False.elim (by simp at hx)⟩,by simp⟩
+  obtain ⟨X,hx,sx,g⟩ := sh.component sub nd (List.length_pos_iff.mpr e)
+  have size := small X hx sx g
+  have length := omit_len nd g.nd hx
+  have pos := g.pos
+  obtain ⟨a,c,h⟩ := g.cheap s U
+  obtain ⟨b,d,f⟩ := (sh.minus sx sub).local_cost s ((omit_sub _ _).trans sub) (omit_nd _ nd)
+    (fun _ hg => small _ (hg.trans (omit_sub _ _)))
+  refine ⟨a+b,c.join d (omit_cover V X) sx,?_⟩
+  have z := Nat.mul_le_mul_left X.length (Nat.add_le_add_right size 7)
+  rw [←length,Nat.add_mul]
+  omega
+termination_by V.length
+decreasing_by omega
+
 theorem Reps.giant (u : Reps T U) {k : Nat} (hk : 30 ≤ k) (hn : n ≤ 2*k+2)
     (large : Anchor.bin k ≤ t) :
     ∃ G : List (Fin n), G ⊆ U ∧ Shut T U G ∧ Connected T G ∧
@@ -210,7 +231,7 @@ structure Giant (T : Star.Table n t m) (U G : List (Fin n)) (k : Nat) : Prop whe
   reps : Reps T U
   small : n ≤ 2*k+2
   large : Anchor.bin k ≤ t
-  threshold : 125 ≤ k
+  threshold : 40 ≤ k
   sub : G ⊆ U
   shut : Shut T U G
   conn : Connected T G
@@ -229,7 +250,7 @@ theorem left : U.length ≤ 2*k+2 := by
 theorem size : G.length ≤ 2*k+2 :=
   Nat.le_trans (size_of_subset J.conn.nd J.sub) J.left
 
-theorem rank (nd : s.Nodup) (cost : t ≤ s.length + 30)
+private theorem initial_rank (nd : s.Nodup) (cost : t ≤ s.length)
     (h : ChartOn T s G D) (sub : D ⊆ G) : k ≤ D.length+1 := by
   let V := without U G
   have rem : V.length ≤ 13 := by
@@ -239,11 +260,11 @@ theorem rank (nd : s.Nodup) (cost : t ≤ s.length + 30)
     unfold V
     omega
   have a := Form.price U h sub
-  have b := Form.price (T := T) (s := s) U (G := V) (D := V)
-    (fun _ _ h => h) (List.Subset.refl _)
+  have sh : Shut T U U := fun _ _ _ h _ _ _ => h
+  obtain ⟨d,b,p⟩ := (sh.minus J.shut (List.Subset.refl U)).local_cost (p:=13) s
+    (omit_sub _ _) (omit_nd _ J.reps.nd) (fun _ sub _ c => Nat.le_trans (size_of_subset c.nd sub) rem)
   have upper := Form.Cost.bound J.reps (a.join b (omit_cover U G) J.shut) nd
-  have tail := Anchor.bin_mono (show V.length+1 ≤ 14 by omega)
-  rw [show Anchor.bin 14 = 91 by decide] at tail
+  change 8*d ≤ V.length*(13+7) at p
   apply Classical.byContradiction
   intro hn
   have hk := J.threshold
@@ -255,9 +276,28 @@ theorem rank (nd : s.Nodup) (cost : t ≤ s.length + 30)
 
 theorem refined : 2*k ≤ G.length+3 ∧ (without U G).length ≤ 5 := by
   obtain ⟨D,sub,h,c⟩ := J.conn.chart (List.finRange t)
-  have e := J.rank (P1.Ordered.indices t) (by simp) h sub
+  have e := J.initial_rank (P1.Ordered.indices t) (by simp) h sub
   have len := omit_len J.reps.nd J.conn.nd J.sub
   have ub := J.left
+  omega
+
+theorem rank (nd : s.Nodup) (cost : t ≤ s.length + 30)
+    (h : ChartOn T s G D) (sub : D ⊆ G) : k ≤ D.length+1 := by
+  let V := without U G
+  have rem : V.length ≤ 5 := J.refined.2
+  have a := Form.price U h sub
+  have sh : Shut T U U := fun _ _ _ h _ _ _ => h
+  obtain ⟨d,b,p⟩ := (sh.minus J.shut (List.Subset.refl U)).local_cost (p:=5) s
+    (omit_sub _ _) (omit_nd _ J.reps.nd) (fun _ sub _ c => Nat.le_trans (size_of_subset c.nd sub) rem)
+  have upper := Form.Cost.bound J.reps (a.join b (omit_cover U G) J.shut) nd
+  change 8*d ≤ V.length*(5+7) at p
+  apply Classical.byContradiction
+  intro hn
+  have hk := J.threshold
+  have ht := J.large
+  have limit := Anchor.bin_mono (show D.length+1 ≤ k-1 by omega)
+  have e := Anchor.bin_add (k-1) 1
+  rw [show k-1+1=k by omega,show Anchor.bin 1 = 0 by decide,Nat.mul_one] at e
   omega
 
 /-- Deficit already spent on an exposed prefix. -/
