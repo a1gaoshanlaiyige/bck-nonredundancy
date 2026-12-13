@@ -29,7 +29,13 @@ Run `bash formalization/p1/verify.sh` using the same pinned toolchain.
 - [CompleteUpper.lean](formalization/p1/CompleteUpper.lean) proves the integer inequality `4(4t − n)₊⁴ ≤ n⁵`, and the sharper form using the actual number of edge variables, under the paper's complete-links, edge-naming and private-witness hypotheses.
 - [CompleteExamples.lean](formalization/p1/CompleteExamples.lean) verifies that the two-parabola constructions satisfy those hypotheses, and that the leading constant is approached along arbitrarily large examples. It also gives the matching upper ratio in integer inequalities.
 
-This does not prove a general upper bound for the punctured predicate, nor an all-size sharp leading constant.
+The complete-link bound is not a general upper bound and does not give an all-size sharp leading constant.
+
+### General relative upper bound
+
+[GeneralUpper.lean](formalization/p1/GeneralUpper.lean) proves `t³ ≤ 2048 · 81^(n.log2.log2+1) · n⁴` for any `Relative n t`, and the simpler `t³ ≤ 2^18 · (n.log2+1)^7 · n⁴`. Here `log2` is the integer floor, with `log2 0 = 0`. This is an exponent of 4/3 up to polylogarithmic factors. It allows repeated variables and does not assume complete links. It applies to relative non-redundancy of P₁ under the Q₁ promise, not ordinary P₁ without the promise; it does not formalize an ordered-witness or 70/53 bound.
+
+The auxiliary files [MatrixTrace.lean](formalization/p1/MatrixTrace.lean), [LocalPairs.lean](formalization/p1/LocalPairs.lean) and [LevelGrowth.lean](formalization/p1/LevelGrowth.lean) verify squared witness elimination, pair packing, and iterated growth.
 
 ### General switch reduction
 
