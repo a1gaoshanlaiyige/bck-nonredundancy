@@ -24,4 +24,9 @@ Run `bash formalization/p1/verify.sh` using the same pinned toolchain.
 
 - [Interval.lean](formalization/p1/Interval.lean) proves the elementary prime interval needed for padding; [AllLarge.lean](formalization/p1/AllLarge.lean) proves the unconditional lower bounds of orders 5/4 and 9/4 for **every** size `n ≥ 167,772,160`, with explicit non-sharp constants.
 
-Lean does not yet certify the paper's sharp leading constants or the complete-links upper bound.
+### Complete-link subclass
+
+- [CompleteUpper.lean](formalization/p1/CompleteUpper.lean) proves the integer inequality `4(4t − n)₊⁴ ≤ n⁵`, and the sharper form using the actual number of edge variables, under the paper's complete-links, edge-naming and private-witness hypotheses.
+- [CompleteExamples.lean](formalization/p1/CompleteExamples.lean) verifies that the two-parabola constructions satisfy those hypotheses, and that the leading constant is approached along arbitrarily large examples. It also gives the matching upper ratio in integer inequalities.
+
+This does not prove a general upper bound for the punctured predicate, nor an all-size sharp leading constant.
