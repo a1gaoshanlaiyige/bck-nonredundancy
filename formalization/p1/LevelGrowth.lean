@@ -298,7 +298,7 @@ private theorem scalar {l : List A} {r : List I} {c : I → Eight A}
 
 /-- Tensoring the scalar estimate does not require a tensor basis.
     Just apply it down a column and along each resulting row. -/
-private theorem double {l : List A} {r : List I} {c : I → Eight A}
+theorem double {l : List A} {r : List I} {c : I → Eight A}
     (hl : l.Nodup) (hr : r.Nodup) (hc : Covers c l r) (hu : Unique c r)
     {M : A × A → Rat} (hf : ∀ i ∈ r, Tensor (c i) M)
     {k d : Nat} (hd : ∀ a ∈ l, 8*(2*d) ≤ degree c r a) (base : 2*d ≤ 2^(2^k))

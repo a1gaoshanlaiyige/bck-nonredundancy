@@ -42,3 +42,7 @@ The auxiliary files [MatrixTrace.lean](formalization/p1/MatrixTrace.lean), [Loca
 [SwitchTransfer.lean](formalization/p1/SwitchTransfer.lean) does not assume complete links or distinct variable positions. From any `t`-clause switched instance on `n` variables, it extracts a relative punctured instance on the same budget with `k` clauses and `t ≤ n·k + n(n+1)/2`. This transfers any general relative upper bound to the switched problem.
 
 [SwitchUpper.lean](formalization/p1/SwitchUpper.lean) combines the transfer with the general relative upper bound to prove `t³ ≤ 2^21 · (n.log2+1)^7 · n⁷` for any `Switched n t`. Together with the switched constructions this gives 9/4 lower and 7/3 upper exponents up to logarithms on the upper side. The payload and switch use the same variable budget, with repetitions allowed.
+
+### Ordered witnesses
+
+[OrderedUpper.lean](formalization/p1/OrderedUpper.lean) proves the same general relative upper bound for sequences: each clause needs an assignment that realizes its own forbidden target and satisfies all strictly earlier clauses, with **no requirement on later clauses**. [OrderedSwitch.lean](formalization/p1/OrderedSwitch.lean) proves the corresponding ordered switch transfer and the same 7/3 upper exponent up to logarithms. The proofs do not establish a weighted sparsification theorem or the 70/53 and 123/53 exponents.
