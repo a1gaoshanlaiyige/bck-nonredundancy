@@ -30,3 +30,7 @@ Run `bash formalization/p1/verify.sh` using the same pinned toolchain.
 - [CompleteExamples.lean](formalization/p1/CompleteExamples.lean) verifies that the two-parabola constructions satisfy those hypotheses, and that the leading constant is approached along arbitrarily large examples. It also gives the matching upper ratio in integer inequalities.
 
 This does not prove a general upper bound for the punctured predicate, nor an all-size sharp leading constant.
+
+### General switch reduction
+
+[SwitchTransfer.lean](formalization/p1/SwitchTransfer.lean) does not assume complete links or distinct variable positions. From any `t`-clause switched instance on `n` variables, it extracts a relative punctured instance on the same budget with `k` clauses and `t ≤ n·k + n(n+1)/2`. This is a finite transfer of any general relative upper bound, not a numerical upper bound for the relative punctured problem itself.
