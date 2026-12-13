@@ -20,6 +20,8 @@ These are research manuscripts, not externally peer-reviewed publications. Claim
 - [Two visible entries of a punctured permutation](combinatorics/two-visible-entries-of-a-punctured-permutation.md)
 - [Triangular relations, vertex numbers and the count of fundamental groups](combinatorics/vertex-numbers-and-counting-groups.md)
 
+- [Simple connectivity in the Linial–Meshulam model](combinatorics/simple-connectivity-threshold.md) (proposed proof)
+
 ## Cyclotomic arithmetic
 
 - [The first hole of a three-prime cyclotomic polytope](cyclotomic/first-hole.md)
@@ -51,3 +53,7 @@ These are research manuscripts, not externally peer-reviewed publications. Claim
 - [Which extension degrees can force a large Tate-source jump?](tate/prime-power-triggers.md)
 - [A quadratic extension can make the first power insufficient by a square-root factor](tate/quadratic-extension-amplification.md)
 - [A cubic jump with just two simple factors](tate/two-factor-cubic-amplification.md)
+
+## Profinite groups
+
+- [A universal two-generator pro-2 identity in mixed characteristic](groups/pro-2-identity.md) (proposed proof)

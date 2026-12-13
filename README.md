@@ -2,7 +2,19 @@
 
 独立数学研究、可复现证书与 Lean 源码。这个公开仓最初从 BCK 开始，现在也收录数论、拓扑、圆分算术、K 理论和算术 Tate 类研究。旧 BCK 链接保留。
 
-Public research manuscripts and verification artifacts, developed with GPT-6.3 Astra assistance. The manuscripts received internal independent checks; they are not externally peer reviewed and make no priority claim. Conditional claims are labeled. [Full manuscript catalog](CATALOG.md) · [Lean status and reproduction](FORMALIZATION.md)
+Public research manuscripts and verification artifacts, developed with GPT-6.3 Astra assistance. Verification status is noted by item; manuscripts are not externally peer reviewed and make no priority claim. Conditional claims are labeled. [Full manuscript catalog](CATALOG.md) · [Lean status and reproduction](FORMALIZATION.md)
+
+## Five representative results / 五项代表作
+
+| Result | What the repository contains |
+| --- | --- |
+| [BCK non-redundancy](FORMALIZATION.md) | Bounds and checked Lean modules; for the ordinary private-witness classification after one erasure, see [the large range](formalization/p1/PrivateThermal.lean) and [the small range](formalization/p1/PrivateEight.lean). |
+| [Linial–Meshulam simple-connectivity threshold](combinatorics/simple-connectivity-threshold.md) | Proposed proof of the sharp constant in Luria–Peled's Conjecture 1.3; no assertion about the probability at equality. |
+| [Erdős 470(ii): infinitely many primitive weird numbers](number-theory/primitive-weird-numbers-in-every-large-dyadic-layer.md) | Proposed proof in the two-odd-prime family; not the odd-weird-number problem. |
+| [Normality of cyclotomic polytopes](cyclotomic/normality.md) | A proposed classification and explicit volume-two face witnesses; see also the separate [first-hole calculation for 105 and 210](cyclotomic/first-holes-105-and-210.md). |
+| [Mixed-characteristic pro-2 identity](groups/pro-2-identity.md) | Proposed proof of a nontrivial two-generator pro-2 identity for two-by-two principal congruence groups, including the characteristic-zero case with residue characteristic two; not an ordinary finite word law. |
+
+The two newly added manuscripts are research drafts for checking, not announced solutions or Lean-verified theorems. See each manuscript for its exact scope.
 
 ## Start here
 
