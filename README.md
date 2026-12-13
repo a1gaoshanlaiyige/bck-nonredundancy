@@ -1,24 +1,28 @@
-# BCK non-redundancy
+# Math Research Notes
 
-Two research manuscripts developed with GPT-6.3 Astra. Both were independently reviewed within the project, but neither has been externally peer reviewed.
+独立数学研究、可复现证书与 Lean 源码。这个公开仓最初从 BCK 开始，现在也收录数论、拓扑、圆分算术、K 理论和算术 Tate 类研究。旧 BCK 链接保留。
 
-A BCK constraint on three ordered variables accepts all permutations of `0,1,2` except `012`. A family is non-redundant when every constraint has an assignment that violates it and no other constraint. For n variables these manuscripts give:
+Public research manuscripts and verification artifacts, developed with GPT-6.3 Astra assistance. The manuscripts received internal independent checks; they are not externally peer reviewed and make no priority claim. Conditional claims are labeled. [Full manuscript catalog](CATALOG.md) · [Lean status and reproduction](FORMALIZATION.md)
 
-- A lower bound of `(1/3 − o(1)) n log(n) / log(log(n))` ([construction](bck-is-not-linear.md)).
-- An upper bound of `n^(1+o(1))`, even for ordered chains that rule out at least one surviving assignment at each step ([upper bound](the-exponent-of-bck-nonredundancy.md), [technical appendix](independent-triangle-areas.md)).
+## Start here
 
-Together they give negative answers to both tightness questions for the three-color predicate in [§6 of Brakensiek et al.](https://arxiv.org/pdf/2610.38664v1#page=22): neither the previous `O(n^(4/3))` upper bound nor an `O(n)` upper bound gives the correct order. The sharp order is open.
+| Area | Entry point |
+| --- | --- |
+| Constraint satisfaction | [BCK lower bound](bck-is-not-linear.md), [upper bound](the-exponent-of-bck-nonredundancy.md), [nine-bit BoolBCK](combinatorics/six-fifths-for-boolean-bck.md), [punctured identity](combinatorics/two-parabolas-for-the-punctured-identity.md) |
+| Catalan predicates | [Full five-position Cat5](combinatorics/reciprocal-labels-for-the-full-catalan-five.md) |
+| Topology | [Independent triangle areas and vertex counts for free abelian groups](combinatorics/independent-triangle-areas.md) |
+| Number theory | [Unconditional Pratt-height bound](number-theory/two-thirds-for-the-height-of-a-pratt-tree.md), [primitive weird pairs](number-theory/primitive-weird-numbers-in-every-large-dyadic-layer.md) |
+| Cyclotomic arithmetic | [First holes in orders 15r and 30r](cyclotomic/first-holes-105-and-210.md) |
+| K-theory | [Newton polygons from a finite K-kernel](k-theory/newton-polygon-from-one-finite-k-kernel.md) |
+| Arithmetic Tate classes | [Which extension profiles can occur?](tate/all-profiles-starting-at-one.md) |
 
-## Reproduce the finite certificate
-
-Run `python3 verify_tables.py` with Python 3 (no dependencies). This checks the small color tables used by the lower-bound construction, not the complete asymptotic proofs.
-
-### Lean 4
-
-The [Lean certificate](C6.lean) was checked with Lean **4.26.0** (only the bundled `Std` library is needed). With Elan installed, run:
+## Reproduce BCK
 
 ```sh
-lean C6.lean
+python3 verify_tables.py
+bash verify_lean.sh
 ```
 
-It proves the 48 primary and 288 secondary color checks, including wrap-around edges, and verifies the lookup table. The finite proofs use kernel reduction via `decide`, not `native_decide`; the displayed axiom report contains only standard Lean axioms (`propext`, and `Quot.sound` for table coverage and distinctness). The Lean file does **not** yet formalize the entire asymptotic lower bound or the upper bound.
+The Python script checks the finite color tables. Lean checks the same tables, constructs private witnesses in arbitrary finite-dimensional products of a suitable bipartite graph, and proves that neither the three-color BCK predicate nor nine-bit BoolBCK admits a constant linear bound. It does not certify the manuscript's precise asymptotic lower bound or its upper bounds.
+
+For the punctured-identity construction, run `python3 combinatorics/verify_parabolas.py 3 5`. This enumerates finite examples for two odd primes, not a formal proof of the general theorem.
