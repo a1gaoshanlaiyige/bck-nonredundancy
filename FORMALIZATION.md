@@ -39,4 +39,6 @@ The auxiliary files [MatrixTrace.lean](formalization/p1/MatrixTrace.lean), [Loca
 
 ### General switch reduction
 
-[SwitchTransfer.lean](formalization/p1/SwitchTransfer.lean) does not assume complete links or distinct variable positions. From any `t`-clause switched instance on `n` variables, it extracts a relative punctured instance on the same budget with `k` clauses and `t ≤ n·k + n(n+1)/2`. This is a finite transfer of any general relative upper bound, not a numerical upper bound for the relative punctured problem itself.
+[SwitchTransfer.lean](formalization/p1/SwitchTransfer.lean) does not assume complete links or distinct variable positions. From any `t`-clause switched instance on `n` variables, it extracts a relative punctured instance on the same budget with `k` clauses and `t ≤ n·k + n(n+1)/2`. This transfers any general relative upper bound to the switched problem.
+
+[SwitchUpper.lean](formalization/p1/SwitchUpper.lean) combines the transfer with the general relative upper bound to prove `t³ ≤ 2^21 · (n.log2+1)^7 · n⁷` for any `Switched n t`. Together with the switched constructions this gives 9/4 lower and 7/3 upper exponents up to logarithms on the upper side. The payload and switch use the same variable budget, with repetitions allowed.
