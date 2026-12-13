@@ -77,3 +77,13 @@ are those at most `binom(k,2)+h`, plus one further length if at most
 the star structure from a near-maximal family; no star is assumed.
 This is the ordinary, not relative, problem. The cutoff is a sufficient
 bound, not asserted optimal.
+
+The improved [`PrivateThreshold.lean`](formalization/p1/PrivateThreshold.lean#L101)
+extends the same classification to **`n ≥ 251`**. This uses the smaller
+bound on non-star witnesses, not an assumption that the large star is
+already present. Separately, [`PrivateSmall.lean`](formalization/p1/PrivateSmall.lean#L115)
+proves that `t ≤ n` is necessary and sufficient for `n ≤ 6`, even with
+arbitrary prescribed mixtures of the four modes. The lower bound
+`t ≤ n` works at all sizes
+([`PrivatePath.lean`](formalization/p1/PrivatePath.lean#L54)).
+The exact classification for `7 ≤ n ≤ 250` is not claimed.
