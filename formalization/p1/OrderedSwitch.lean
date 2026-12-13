@@ -163,7 +163,7 @@ private theorem mem_triangle {n : Nat} (i j : Fin n) (hle : i ≤ j) :
         change a.val+1 ≤ b.val+1 at hle
         exact Or.inr (List.mem_map.mpr ⟨(a,b),ih a b (by omega),rfl⟩)
 
-private theorem bad_bound (r : List (Fin t)) (hn : r.Nodup)
+theorem bad_bound (r : List (Fin t)) (hn : r.Nodup)
     (w : Fin t → Eight (Fin n)) (σ : Fin t → Fin n → Bool)
     (nz : ∀ i, ∃ a, σ i a = true)
     (bad : ∀ i ∈ r, ¬Q (evaluate (σ i) (w i)))

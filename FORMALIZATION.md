@@ -46,3 +46,7 @@ The auxiliary files [MatrixTrace.lean](formalization/p1/MatrixTrace.lean), [Loca
 ### Ordered witnesses
 
 [OrderedUpper.lean](formalization/p1/OrderedUpper.lean) proves the same general relative upper bound for sequences: each clause needs an assignment that realizes its own forbidden target and satisfies all strictly earlier clauses, with **no requirement on later clauses**. [OrderedSwitch.lean](formalization/p1/OrderedSwitch.lean) proves the corresponding ordered switch transfer and the same 7/3 upper exponent up to logarithms. The proofs do not establish a weighted sparsification theorem or the 70/53 and 123/53 exponents.
+
+### Removing the logarithmic loss
+
+[MixedUpper.lean](formalization/p1/MixedUpper.lean) proves `t³ ≤ 55³ · n⁴` for ordered and ordinary relative P₁, with no polylogarithmic loss or complete-link assumption. In the ordered proof each clause can have its own forbidden permutation of the six permitted Q₁ words. [MixedSwitch.lean](formalization/p1/MixedSwitch.lean) proves `t³ ≤ 56³ · n⁷` for the ordinary and ordered switched variants. Both bounds allow repeated variables. [PunctureTwo.lean](formalization/p1/PunctureTwo.lean) checks the corresponding statements for P₂ and its switch. These are explicit upper bounds, not matching the 5/4 and 9/4 lower exponents, nor bounds for the base predicate without its promise.
