@@ -64,3 +64,16 @@ The auxiliary files [MatrixTrace.lean](formalization/p1/MatrixTrace.lean), [Loca
 ### Exact maximum for ordered ordinary eight-bit erasures
 
 [ExactChain.lean](formalization/p1/ExactChain.lean) proves a finite if-and-only-if: for every prescribed sequence of the four P₁/Q₁/P₂/Q₂ modes, an ordered chain of length t in n shared Boolean variables exists precisely when t is at most n for n < 3, and at most `n+1+k(k−1)/2` otherwise, where `k=floor((n−1)/2)`. There are no prerequisites on the order of modes or distinctness of labels. A witness must pass all earlier clauses and fail its own, without conditions on later clauses. This gives an exact maximum for ordered chains only: the corresponding ordinary private-witness maximum above still has only a linear-error interval. The independent [small-instance checker](formalization/p1/check-exact-chain.js) enumerates the slot words and feasible mode sequences for `0 ≤ n ≤ 5`.
+
+## Exact ordinary private families for large variable budgets
+
+In [`PrivateExact.lean`](formalization/p1/PrivateExact.lean#L48),
+`Erasure.Star.exact_all` allows all four modes, each prescribed separately,
+with repetitions of variable labels. Each witness rejects its own test
+and accepts **every** other test. For `n ≥ 5669`, put
+`k = (n-1)/2` (integer division) and `h = (n-1)%2`. The attainable lengths
+are those at most `binom(k,2)+h`, plus one further length if at most
+`h+1` tests are in mode P1. The upper bound includes the derivation of
+the star structure from a near-maximal family; no star is assumed.
+This is the ordinary, not relative, problem. The cutoff is a sufficient
+bound, not asserted optimal.

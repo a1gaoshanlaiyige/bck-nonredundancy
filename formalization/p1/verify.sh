@@ -4,7 +4,7 @@ cd -- "$(dirname -- "$0")"
 tmp="$(mktemp -d)"
 trap 'rm -rf -- "$tmp"' EXIT
 root_parts=(C6 Slices Affine Finite Unbounded)
-parts=(Parabolas Witnesses Counts Primes Interval AllLarge CompleteUpper CompleteExamples MatrixTrace LocalPairs LevelGrowth GeneralUpper SwitchTransfer SwitchUpper DynamicTrace OrderedCore OrderedUpper OrderedSwitch SingleStep DirectCharge MixedUpper MixedSwitch PunctureTwo AllNine BCKBridge Erasure ForestLedger CrossLines CenteredSquares SharpErasure BlockCuts CrossCorrection OrderedJoins Preclear LinearErasure AnchorPairs ExactJoins ExactUpper LatinLower ExactChain)
+parts=(Parabolas Witnesses Counts Primes Interval AllLarge CompleteUpper CompleteExamples MatrixTrace LocalPairs LevelGrowth GeneralUpper SwitchTransfer SwitchUpper DynamicTrace OrderedCore OrderedUpper OrderedSwitch SingleStep DirectCharge MixedUpper MixedSwitch PunctureTwo AllNine BCKBridge Erasure ForestLedger CrossLines CenteredSquares SharpErasure BlockCuts CrossCorrection OrderedJoins Preclear LinearErasure AnchorPairs ExactJoins ExactUpper LatinLower ExactChain PrivateStar StarMoves StarTop StarBudget StarColumn StarFrame StarTickets StarAssembly StarDense StarLines StarForms StarGiant StarSparse StarReserve StarWedges StarEdges StarNeighborhood StarUnion StarForks StarDegrees StarRigidity PrivateExact)
 for item in "${parts[@]}"; do cp -- "$item.lean" "$tmp/"; done
 for item in "${root_parts[@]}"; do cp -- "../../$item.lean" "$tmp/"; done
 cp -- ../../lean-toolchain "$tmp/"
