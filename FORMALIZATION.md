@@ -10,7 +10,7 @@ Toolchain: **Lean 4.26.0**, listed in [lean-toolchain](lean-toolchain). Run `bas
 | [Finite.lean](Finite.lean) | Counting and conversion to the nine-bit Boolean encoding |
 | [Unbounded.lean](Unbounded.lean) | An explicit integer point–line model and the unconditional theorems `BCK.not_linear`, `BCK.bool_not_linear` |
 
-The five files were built together in a fresh Linux directory with the official Lean release. The two unconditional headline theorems use only `propext` and `Quot.sound`; the separately stated algebraic incidence theorem also uses standard `Classical.choice`. The scripts use no `sorry` or `native_decide`. The exact leading constant in the lower bound and both upper bounds remain on-paper proofs. This table does not certify other manuscripts.
+The five original files were built together in a fresh Linux directory with the official Lean release. The two unconditional headline theorems use only `propext` and `Quot.sound`; the separately stated algebraic incidence theorem also uses standard `Classical.choice`. The scripts use no `sorry` or `native_decide`. [LogBound.lean](LogBound.lean) proves a size-by-size bound in the same variable budget: if `L = floor(log₂ n) ≥ 4096` and `u = floor(log₂ L)`, there are three-color and nine-bit instances with `3t` and `t` constraints respectively and `9(u+5)t ≥ nL`. Converting the integer logarithms to natural logarithms gives the manuscript's asymptotic lower constants `1/3` and `1/9`; this last real-log limit is stated on paper. Neither asymptotic upper bound is formalized.
 
 ## Punctured identity: two parabolas
 
