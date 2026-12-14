@@ -20,6 +20,7 @@ The two newly added manuscripts are research drafts for checking, not announced 
 
 | Area | Entry point |
 | --- | --- |
+| Finite groups and information theory | [Ingleton violations in finite p-groups](groups/ingleton/) (AI-assisted draft, not externally reviewed) · [Python check](groups/ingleton/check_ingleton.py) |
 | Constraint satisfaction | [BCK lower bound](bck-is-not-linear.md), [upper bound](the-exponent-of-bck-nonredundancy.md), [nine-bit BoolBCK](combinatorics/six-fifths-for-boolean-bck.md), [punctured identity](combinatorics/two-parabolas-for-the-punctured-identity.md) |
 | Catalan predicates | [Full five-position Cat5](combinatorics/reciprocal-labels-for-the-full-catalan-five.md) |
 | Topology | [Independent triangle areas and vertex counts for free abelian groups](combinatorics/independent-triangle-areas.md) |

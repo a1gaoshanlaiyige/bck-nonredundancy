@@ -57,3 +57,7 @@ These are research manuscripts, not externally peer-reviewed publications. Claim
 ## Profinite groups
 
 - [A universal two-generator pro-2 identity in mixed characteristic](groups/pro-2-identity.md) (proposed proof)
+
+## Finite groups and information theory
+
+- [Ingleton violations in finite p-groups](groups/ingleton/) (AI-assisted draft, not externally reviewed) · [PDF](groups/ingleton/Ingleton-p-groups.pdf) · [Python check](groups/ingleton/check_ingleton.py)
