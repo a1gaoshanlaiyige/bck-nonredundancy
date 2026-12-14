@@ -1,9 +1,13 @@
 # Manuscript catalog
 
+[Selection home](README.md) · [Full subject index](https://github.com/a1gaoshanlaiyige/math-research-notes/blob/main/CATALOG.md) · [Reading guides](https://github.com/a1gaoshanlaiyige/math-research-notes/blob/main/guide/README.md) · [Newer verification record](https://github.com/a1gaoshanlaiyige/math-research-notes/blob/main/REPRODUCE.md)
+
 These are research manuscripts, not externally peer-reviewed publications. Claims and hypotheses are given in each manuscript. Listing a paper here does not mean its entire proof has a Lean formalization.
 
 ## Combinatorics, topology and constraints
 
+- [BCK is not linear](bck-is-not-linear.md) · [Lean proofs in this collection](FORMALIZATION.md)
+- [Later all-size classification for one erasure](https://github.com/a1gaoshanlaiyige/math-research-notes/blob/main/combinatorics/bck-erasure-lean/all/README.md) (full archive)
 - [Boolean BCK by growing cores](combinatorics/boolean-bck-by-growing-cores.md)
 - [Independent triangle areas: a nearly linear bound](combinatorics/independent-triangle-areas.md)
 - [Intersecting cycles in Boolean BCK](combinatorics/intersecting-cycles-in-boolean-bck.md)

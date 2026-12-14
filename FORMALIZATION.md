@@ -1,5 +1,7 @@
 # Formalization status
 
+**Current all-size result.** The [later archive](https://github.com/a1gaoshanlaiyige/math-research-notes/blob/main/combinatorics/bck-erasure-lean/all/README.md) contains the [ordinary private-witness theorem for every size and prescribed mode sequence](https://github.com/a1gaoshanlaiyige/math-research-notes/blob/main/combinatorics/bck-erasure-lean/all/PrivateAll.lean#L68). Its clean build checks 230 source files and 328 axiom reports. The files and ranges below document the earlier snapshot in this repository.
+
 Toolchain: **Lean 4.26.0**, listed in [lean-toolchain](lean-toolchain). Run `bash verify_lean.sh` from a checkout with Lean (or Elan) installed. The script builds in a fresh temporary directory, prints the axiom dependencies declared by the sources, and leaves the checkout unchanged.
 
 | File | What the kernel checks |
@@ -89,5 +91,6 @@ arbitrary prescribed mixtures of the four modes. The lower bound
 [PrivateThermal.lean](formalization/p1/PrivateThermal.lean#L94) extends the same
 ordinary private-witness classification to **`n ≥ 81`**. For small sizes,
 [PrivateEight.lean](formalization/p1/PrivateEight.lean) extends the exact
-`t ≤ n` result to **`n ≤ 8`**. The exact classification for
-`9 ≤ n ≤ 80` is not claimed. Neither result assumes the relative promise.
+`t ≤ n` result to **`n ≤ 8`**. The two earlier files leave `9 ≤ n ≤ 80` open. Neither result assumes the relative promise.
+
+The [complete proof](https://github.com/a1gaoshanlaiyige/math-research-notes/blob/main/combinatorics/bck-erasure-lean/all/README.md) now includes these sizes. For `n ≤ 12`, the criterion is `t ≤ n`. For `n ≥ 13`, write `n = 2k + 1 + h` with `h ∈ {0,1}` and set `B = k(k−1)/2 + h`. Every sequence of length at most `B` works. At length `B+1` the count of P₁ must be at most `h+1`, and longer sequences are impossible.
